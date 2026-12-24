@@ -31,7 +31,9 @@ class ImporterTests(unittest.TestCase):
         self.assertFalse(mapped["is_verified"])
 
     def test_duplicate_business_and_region_flagged(self):
-        report = build_report([row(), row(name="مطعم النيل"), row(name="مطعم آخر")])
+        # الصف التالت لازم يكون رقم تليفون مختلف: نفس التليفون + نفس المنطقة = تكرار عند المنتج
+        # (test_same_phone_and_region_flagged)، فالاختبار كان بيختبر حاجتين في نفس الوقت.
+        report = build_report([row(), row(name="مطعم النيل"), row(name="مطعم آخر", phone="01099999999")])
         self.assertEqual(report["summary"]["create_candidates"], 2)
         self.assertEqual(report["summary"]["skipped_duplicates"], 1)
 
